@@ -1,0 +1,102 @@
+{
+  "project": "equipment-lifespan-prediction",
+  "data": "synthetic, generated in src/data.py with a fixed seed; no real equipment data",
+  "seed": 42,
+  "n_samples": 4000,
+  "n_train": 3200,
+  "n_test": 800,
+  "features": [
+    "operating_hours_per_day",
+    "avg_temperature_c",
+    "vibration_mm_s",
+    "load_factor",
+    "maintenance_interval_days",
+    "humidity_pct",
+    "dust_exposure_index",
+    "power_cycles_per_day"
+  ],
+  "target": "lifespan_months",
+  "target_test_mean_months": 90.97,
+  "models": {
+    "ridge_regression_numpy": {
+      "description": "Closed-form ridge (alpha=1.0) on standardised features, NumPy only",
+      "test_r2": 0.8652,
+      "test_mae_months": 9.785,
+      "test_rmse_months": 12.503,
+      "standardised_coefficients_ranked": [
+        {
+          "feature": "operating_hours_per_day",
+          "standardised_coefficient": -16.196
+        },
+        {
+          "feature": "load_factor",
+          "standardised_coefficient": -15.171
+        },
+        {
+          "feature": "avg_temperature_c",
+          "standardised_coefficient": -14.943
+        },
+        {
+          "feature": "vibration_mm_s",
+          "standardised_coefficient": -13.745
+        },
+        {
+          "feature": "power_cycles_per_day",
+          "standardised_coefficient": -7.851
+        },
+        {
+          "feature": "maintenance_interval_days",
+          "standardised_coefficient": -5.752
+        },
+        {
+          "feature": "dust_exposure_index",
+          "standardised_coefficient": -5.278
+        },
+        {
+          "feature": "humidity_pct",
+          "standardised_coefficient": -3.903
+        }
+      ]
+    },
+    "bagged_trees_numpy": {
+      "description": "Random-forest-style ensemble: 120 CART trees, bootstrap samples, 6 features considered per split, max depth 11, min leaf 4, NumPy only",
+      "test_r2": 0.9209,
+      "test_mae_months": 7.562,
+      "test_rmse_months": 9.579,
+      "permutation_importance_ranked": [
+        {
+          "feature": "avg_temperature_c",
+          "r2_drop_when_shuffled": 0.4512
+        },
+        {
+          "feature": "operating_hours_per_day",
+          "r2_drop_when_shuffled": 0.4167
+        },
+        {
+          "feature": "load_factor",
+          "r2_drop_when_shuffled": 0.3987
+        },
+        {
+          "feature": "vibration_mm_s",
+          "r2_drop_when_shuffled": 0.2467
+        },
+        {
+          "feature": "power_cycles_per_day",
+          "r2_drop_when_shuffled": 0.0762
+        },
+        {
+          "feature": "maintenance_interval_days",
+          "r2_drop_when_shuffled": 0.0389
+        },
+        {
+          "feature": "dust_exposure_index",
+          "r2_drop_when_shuffled": 0.027
+        },
+        {
+          "feature": "humidity_pct",
+          "r2_drop_when_shuffled": 0.0079
+        }
+      ]
+    }
+  }
+}
